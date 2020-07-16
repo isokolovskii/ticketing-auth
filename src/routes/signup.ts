@@ -2,7 +2,7 @@ import express, { Request, Response } from 'express'
 import { body, validationResult } from 'express-validator'
 
 import { RequestValidationError, BadRequestError } from '../errors'
-import { User } from '../models/user'
+import { User } from '../models'
 
 const router = express.Router()
 
