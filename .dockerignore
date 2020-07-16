@@ -2,3 +2,5 @@ node_modules
 .gitignore
 dev.Dockerfile
 .dockerignore
+yarn-error.log
+.node-version
