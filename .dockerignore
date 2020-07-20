@@ -4,3 +4,4 @@ dev.Dockerfile
 .dockerignore
 yarn-error.log
 .node-version
+__test__
