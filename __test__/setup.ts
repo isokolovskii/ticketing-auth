@@ -1,6 +1,16 @@
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
+import request from 'supertest'
+
 import { app } from '../src/app'
+
+declare global {
+  namespace NodeJS {
+    interface Global {
+      signup(): Promise<string[]>
+    }
+  }
+}
 
 let mongo: MongoMemoryServer
 beforeAll(async () => {
@@ -27,3 +37,17 @@ afterAll(async () => {
   await mongo.stop()
   await mongoose.connection.close()
 })
+
+global.signup = async () => {
+  const email = 'test@email.dev'
+  const password = 'testpassword'
+
+  const response = await request(app)
+    .post('/api/users/signup')
+    .send({ email, password })
+    .expect(201)
+
+  const cookie = response.get('Set-Cookie')
+
+  return cookie
+}
