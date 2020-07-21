@@ -1,12 +1,9 @@
-import { Request, Response, NextFunction } from 'express';
-import { GenericError } from '../errors';
+import { Request, Response, NextFunction } from 'express'
 
-export const errorHandler = (
-  err: Error,
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+import { GenericError } from '../errors'
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const errorHandler = (err: Error, req: Request, res: Response, next: NextFunction) => {
   if (err instanceof GenericError) {
     return res.status(err.statusCode).send({ errors: err.serializeError() })
   }

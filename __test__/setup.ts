@@ -28,7 +28,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   const collections = await mongoose.connection.db.collections()
 
-  for (let collection of collections) {
+  for (const collection of collections) {
     await collection.deleteMany({})
   }
 })
@@ -42,10 +42,7 @@ global.signup = async () => {
   const email = 'test@email.dev'
   const password = 'testpassword'
 
-  const response = await request(app)
-    .post('/api/users/signup')
-    .send({ email, password })
-    .expect(201)
+  const response = await request(app).post('/api/users/signup').send({ email, password }).expect(201)
 
   const cookie = response.get('Set-Cookie')
 

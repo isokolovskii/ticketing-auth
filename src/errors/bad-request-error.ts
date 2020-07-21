@@ -1,4 +1,4 @@
-import { GenericError } from './generic-error';
+import { GenericError } from './generic-error'
 
 export class BadRequestError extends GenericError {
   statusCode = 400

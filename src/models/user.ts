@@ -16,26 +16,29 @@ interface UserDocument extends mongoose.Document {
   password: string
 }
 
-const userSchema = new mongoose.Schema({
-  email: {
-    type: String,
-    required: true,
-  },
-  password: {
-    type: String,
-    required: true,
-  },
-}, {
-  toJSON: {
-    transform: (doc, ret) => {
-      ret.id = ret._id
-
-      delete ret._id
-      delete ret.password
+const userSchema = new mongoose.Schema(
+  {
+    email: {
+      type: String,
+      required: true,
     },
-    versionKey: false,
+    password: {
+      type: String,
+      required: true,
+    },
+  },
+  {
+    toJSON: {
+      transform: (doc, ret) => {
+        ret.id = ret._id
+
+        delete ret._id
+        delete ret.password
+      },
+      versionKey: false,
+    },
   }
-})
+)
 
 userSchema.pre('save', async function (done) {
   if (this.isModified('password')) {

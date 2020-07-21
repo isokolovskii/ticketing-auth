@@ -1,7 +1,12 @@
 node_modules
+dist
 .gitignore
-dev.Dockerfile
-.dockerignore
+*Dockerfile
+*.dockerignore
 yarn-error.log
 .node-version
 __test__
+.eslintrc
+.eslintignore
+.prettierrc
+.prettierignore

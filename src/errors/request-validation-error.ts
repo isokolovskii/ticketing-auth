@@ -1,4 +1,5 @@
 import { ValidationError } from 'express-validator'
+
 import { GenericError } from './generic-error'
 
 export class RequestValidationError extends GenericError {
