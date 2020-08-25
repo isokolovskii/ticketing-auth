@@ -1,6 +1,5 @@
 import express from 'express'
-
-import { currentUser } from '../middlewares'
+import { currentUser } from '@istickets/common'
 
 const router = express.Router()
 

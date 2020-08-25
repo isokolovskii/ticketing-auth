@@ -1,10 +1,9 @@
 import express, { Request, Response } from 'express'
 import { body } from 'express-validator'
 import jwt from 'jsonwebtoken'
+import { BadRequestError, validateRequest } from '@istickets/common'
 
-import { BadRequestError } from '../errors'
 import { User } from '../models'
-import { validateRequest } from '../middlewares'
 
 const router = express.Router()
 

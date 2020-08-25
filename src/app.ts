@@ -2,10 +2,9 @@ import express from 'express'
 import 'express-async-errors'
 import { json } from 'body-parser'
 import cookieSession from 'cookie-session'
+import { errorHandler, NotFoundError } from '@istickets/common'
 
 import { currentUserRouter, signInRouter, signUpRouter, signOutRouter } from './routes'
-import { errorHandler } from './middlewares'
-import { NotFoundError } from './errors'
 
 const app = express()
 app.set('trust proxy', true)
